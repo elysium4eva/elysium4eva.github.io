@@ -75,9 +75,9 @@
   </header>
 
   <main class="doc">
-    <p class="meta">COURSE PROGRAMS · 32 个现行程序 ＋ 6 个历史版本 · 30 张可视化图</p>
+    <p class="meta">COURSE PROGRAMS · 38 个现行程序 ＋ 6 个历史版本 · 30 张可视化图</p>
     <h1>课程程序库</h1>
-    <p>这里放《智能贸易》各章的 32 个现行程序；第四章旧版 6 个算法程序保留在末尾「历史版本」区。每个算法程序都<strong>自带一张可视化图</strong>——
+    <p>这里放《智能贸易》各章的 38 个现行程序；第四章旧版 6 个算法程序保留在末尾「历史版本」区。每个算法程序都<strong>自带一张可视化图</strong>——
        图不是示意画，而是<strong>程序真实跑出来的输出</strong>；点开图可看原尺寸 SVG。</p>
     <p>课件里讲方法，这里给代码。看代码不是目的，<strong>改参数、看输出怎么变</strong>才是。</p>
 
@@ -98,7 +98,7 @@
     </div>
 
     <h2 id="pick">程序索引与可视化</h2>
-    <p>32 个现行程序分十组（另有第四章 6 个历史版本程序保留在末尾）。30 个算法程序的图由各自的 <code>save_visual()</code> 或 <code>save_png()</code> 生成，
+    <p>38 个现行程序分十一组（另有第四章 6 个历史版本程序保留在末尾）。30 个算法程序的图由各自的 <code>save_visual()</code> 或 <code>save_png()</code> 生成，
        统一用 <code>chartlib.py</code>（纯标准库画 SVG，不依赖 matplotlib），
        运行 <code>python gen_visuals.py</code> 可一次性重新生成 <code>visuals/*.svg</code>。</p>
     <h2>模块三 · 市场调研与客户开发</h2>
@@ -653,6 +653,89 @@
           · <a href="live_session_diag.py" download>下载</a>
         </div>
       </article>
+
+    <h2>供应链与履约 · 模块七</h2>
+    <p>六个程序对应本章六个决策点：履约时效仿真、海外仓平衡点、需求预测与安全库存、ETA 与动态预警、路径规划、牛鞭效应。全部只依赖 numpy 与标准库。</p>
+    <div class="prog-grid">
+      <article class="prog" id="sc_fulfil_sim">
+        <div class="fn">sc_fulfil_sim.py</div>
+        <h3>履约时效仿真：为什么均值 13 天、承诺 12 天只有 33% 准时</h3>
+        <p>七环节蒙特卡洛模拟 4000 单，算 OTD 与 P90，并找出超时的首要环节（本例是进口清关）。</p>
+        <dl>
+          <dt>输入</dt><dd>七环节均值／标准差（示意值）</dd><dt>输出</dt><dd>OTD、P90、各环节超时贡献排序</dd><dt>依赖</dt><dd>numpy</dd>
+          <dt>章节</dt><dd>模块七 智能供应链与履约</dd>
+        </dl>
+        <div class="src">
+          <a href="https://github.com/elysium4eva/elysium4eva.github.io/blob/main/code/sc_fulfil_sim.py" target="_blank" rel="noreferrer">源码 ↗</a>
+          · <a href="sc_fulfil_sim.py" download>下载</a>
+        </div>
+      </article>
+      <article class="prog" id="sc_wh_breakeven">
+        <div class="fn">sc_wh_breakeven.py</div>
+        <h3>海外仓平衡：备货还是直发</h3>
+        <p>对比两种方式的单均成本，求临界滞销率与在库天数敏感性——结论是「真正约束不是成本，是卖不动」。</p>
+        <dl>
+          <dt>输入</dt><dd>头程／仓租／滞销／尾程参数</dd><dt>输出</dt><dd>两种单均成本、临界滞销率、敏感性</dd><dt>依赖</dt><dd>无</dd>
+          <dt>章节</dt><dd>模块七 智能供应链与履约</dd>
+        </dl>
+        <div class="src">
+          <a href="https://github.com/elysium4eva/elysium4eva.github.io/blob/main/code/sc_wh_breakeven.py" target="_blank" rel="noreferrer">源码 ↗</a>
+          · <a href="sc_wh_breakeven.py" download>下载</a>
+        </div>
+      </article>
+      <article class="prog" id="sc_demand_forecast">
+        <div class="fn">sc_demand_forecast.py</div>
+        <h3>需求预测与安全库存：MAPE 与 bias 为什么要一起报</h3>
+        <p>移动平均 vs 指数平滑，调 alpha；再按服务水平算安全库存，演示「L 翻倍、库存只涨 1.41 倍」。</p>
+        <dl>
+          <dt>输入</dt><dd>60 天日销量序列</dd><dt>输出</dt><dd>MAPE／bias、最优 alpha、SS 表</dd><dt>依赖</dt><dd>numpy</dd>
+          <dt>章节</dt><dd>模块七 智能供应链与履约</dd>
+        </dl>
+        <div class="src">
+          <a href="https://github.com/elysium4eva/elysium4eva.github.io/blob/main/code/sc_demand_forecast.py" target="_blank" rel="noreferrer">源码 ↗</a>
+          · <a href="sc_demand_forecast.py" download>下载</a>
+        </div>
+      </article>
+      <article class="prog" id="sc_eta_predict">
+        <div class="fn">sc_eta_predict.py</div>
+        <h3>ETA 与动态阈值预警：绝对阈值抓不到「比平时慢」</h3>
+        <p>用双峰历史时效算 ETA 区间，并以「超过该线路 P90」触发预警，对比静态阈值的误报与漏报。</p>
+        <dl>
+          <dt>输入</dt><dd>历史时效样本 + 5 个在途订单</dd><dt>输出</dt><dd>ETA 区间、是否触发、阈值对照</dd><dt>依赖</dt><dd>numpy</dd>
+          <dt>章节</dt><dd>模块七 智能供应链与履约</dd>
+        </dl>
+        <div class="src">
+          <a href="https://github.com/elysium4eva/elysium4eva.github.io/blob/main/code/sc_eta_predict.py" target="_blank" rel="noreferrer">源码 ↗</a>
+          · <a href="sc_eta_predict.py" download>下载</a>
+        </div>
+      </article>
+      <article class="prog" id="sc_route_plan">
+        <div class="fn">sc_route_plan.py</div>
+        <h3>路径规划：最近邻 + 2-opt 能省多少</h3>
+        <p>20 个配送点，对比「按编号顺序／最近邻／最近邻+2-opt」的总里程，并演示分片区的取舍。</p>
+        <dl>
+          <dt>输入</dt><dd>20 个点坐标 + 仓库</dd><dt>输出</dt><dd>三种做法里程与改进幅度</dd><dt>依赖</dt><dd>numpy</dd>
+          <dt>章节</dt><dd>模块七 智能供应链与履约</dd>
+        </dl>
+        <div class="src">
+          <a href="https://github.com/elysium4eva/elysium4eva.github.io/blob/main/code/sc_route_plan.py" target="_blank" rel="noreferrer">源码 ↗</a>
+          · <a href="sc_route_plan.py" download>下载</a>
+        </div>
+      </article>
+      <article class="prog" id="sc_collab_sim">
+        <div class="fn">sc_collab_sim.py</div>
+        <h3>牛鞭效应：集中式与分散式补货对比</h3>
+        <p>四级供应链仿真，对比「只看下游订单」与「共享真实需求」下订单波动的放大倍数与平均库存。</p>
+        <dl>
+          <dt>输入</dt><dd>终端需求序列（含一次跳变）</dd><dt>输出</dt><dd>各级标准差放大倍数、平均库存</dd><dt>依赖</dt><dd>numpy</dd>
+          <dt>章节</dt><dd>模块七 智能供应链与履约</dd>
+        </dl>
+        <div class="src">
+          <a href="https://github.com/elysium4eva/elysium4eva.github.io/blob/main/code/sc_collab_sim.py" target="_blank" rel="noreferrer">源码 ↗</a>
+          · <a href="sc_collab_sim.py" download>下载</a>
+        </div>
+      </article>
+    </div>
 
     <h2>历史版本 · 模块五第四章（旧版算法程序，2024）</h2>
     <div class="note">
