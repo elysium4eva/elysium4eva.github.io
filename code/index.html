@@ -75,9 +75,9 @@
   </header>
 
   <main class="doc">
-    <p class="meta">COURSE PROGRAMS · 38 个现行程序 ＋ 6 个历史版本 · 30 张可视化图</p>
+    <p class="meta">COURSE PROGRAMS · 44 个现行程序 ＋ 6 个历史版本 · 30 张可视化图</p>
     <h1>课程程序库</h1>
-    <p>这里放《智能贸易》各章的 38 个现行程序；第四章旧版 6 个算法程序保留在末尾「历史版本」区。每个算法程序都<strong>自带一张可视化图</strong>——
+    <p>这里放《智能贸易》各章的 44 个现行程序；第四章旧版 6 个算法程序保留在末尾「历史版本」区。每个算法程序都<strong>自带一张可视化图</strong>——
        图不是示意画，而是<strong>程序真实跑出来的输出</strong>；点开图可看原尺寸 SVG。</p>
     <p>课件里讲方法，这里给代码。看代码不是目的，<strong>改参数、看输出怎么变</strong>才是。</p>
 
@@ -98,7 +98,7 @@
     </div>
 
     <h2 id="pick">程序索引与可视化</h2>
-    <p>38 个现行程序分十一组（另有第四章 6 个历史版本程序保留在末尾）。30 个算法程序的图由各自的 <code>save_visual()</code> 或 <code>save_png()</code> 生成，
+    <p>44 个现行程序分十二组（另有第四章 6 个历史版本程序保留在末尾）。30 个算法程序的图由各自的 <code>save_visual()</code> 或 <code>save_png()</code> 生成，
        统一用 <code>chartlib.py</code>（纯标准库画 SVG，不依赖 matplotlib），
        运行 <code>python gen_visuals.py</code> 可一次性重新生成 <code>visuals/*.svg</code>。</p>
     <h2>模块三 · 市场调研与客户开发</h2>
@@ -733,6 +733,89 @@
         <div class="src">
           <a href="https://github.com/elysium4eva/elysium4eva.github.io/blob/main/code/sc_collab_sim.py" target="_blank" rel="noreferrer">源码 ↗</a>
           · <a href="sc_collab_sim.py" download>下载</a>
+        </div>
+      </article>
+    </div>
+
+    <h2>风险、合规与治理 · 模块八</h2>
+    <p>六个程序对应本章六个工作面：风险登记册评分、PII 扫描脱敏、数据合规自检、AI 输出抽样审核、信用风险与预期损失、算法偏见审计。全部只依赖 numpy 与标准库。</p>
+    <div class="prog-grid">
+      <article class="prog" id="rg_risk_register">
+        <div class="fn">rg_risk_register.py</div>
+        <h3>风险登记册：可能性 × 影响 × 可控性</h3>
+        <p>给六类智能贸易风险打分排序，算风险值并给出「立刻处理／制定预案／接受」建议。</p>
+        <dl>
+          <dt>输入</dt><dd>六类风险的可能性／影响／可控性</dd><dt>输出</dt><dd>风险值排序与处置建议</dd><dt>依赖</dt><dd>无</dd>
+          <dt>章节</dt><dd>模块八 风险、合规与治理</dd>
+        </dl>
+        <div class="src">
+          <a href="https://github.com/elysium4eva/elysium4eva.github.io/blob/main/code/rg_risk_register.py" target="_blank" rel="noreferrer">源码 ↗</a>
+          · <a href="rg_risk_register.py" download>下载</a>
+        </div>
+      </article>
+      <article class="prog" id="rg_pii_scan">
+        <div class="fn">rg_pii_scan.py</div>
+        <h3>PII 扫描脱敏：手机号、邮箱、订单号、地址</h3>
+        <p>用正则从客服对话里找个人信息并脱敏，演示「最小必要」与脱敏后的文本。</p>
+        <dl>
+          <dt>输入</dt><dd>3 条含 PII 的客服对话</dd><dt>输出</dt><dd>命中项与脱敏结果</dd><dt>依赖</dt><dd>标准库 re</dd>
+          <dt>章节</dt><dd>模块八 风险、合规与治理</dd>
+        </dl>
+        <div class="src">
+          <a href="https://github.com/elysium4eva/elysium4eva.github.io/blob/main/code/rg_pii_scan.py" target="_blank" rel="noreferrer">源码 ↗</a>
+          · <a href="rg_pii_scan.py" download>下载</a>
+        </div>
+      </article>
+      <article class="prog" id="rg_dp_checklist">
+        <div class="fn">rg_dp_checklist.py</div>
+        <h3>数据合规自检：8 项检查、加权打分</h3>
+        <p>把数据合规要求拆成检查项，按权重打分，列出未做项与风险等级。</p>
+        <dl>
+          <dt>输入</dt><dd>8 项检查（依据／权重／是否做到）</dd><dt>输出</dt><dd>得分、未做项、风险等级</dd><dt>依赖</dt><dd>无</dd>
+          <dt>章节</dt><dd>模块八 风险、合规与治理</dd>
+        </dl>
+        <div class="src">
+          <a href="https://github.com/elysium4eva/elysium4eva.github.io/blob/main/code/rg_dp_checklist.py" target="_blank" rel="noreferrer">源码 ↗</a>
+          · <a href="rg_dp_checklist.py" download>下载</a>
+        </div>
+      </article>
+      <article class="prog" id="rg_ai_review">
+        <div class="fn">rg_ai_review.py</div>
+        <h3>AI 输出抽样审核：通过率与逃逸率</h3>
+        <p>模拟 200 条输出抽样 40 条审核，算检出率与逃逸率；对比不同抽检数的效果。</p>
+        <dl>
+          <dt>输入</dt><dd>总输出数／错误率／抽检数</dd><dt>输出</dt><dd>检出、逃逸率、抽检率对照</dd><dt>依赖</dt><dd>numpy</dd>
+          <dt>章节</dt><dd>模块八 风险、合规与治理</dd>
+        </dl>
+        <div class="src">
+          <a href="https://github.com/elysium4eva/elysium4eva.github.io/blob/main/code/rg_ai_review.py" target="_blank" rel="noreferrer">源码 ↗</a>
+          · <a href="rg_ai_review.py" download>下载</a>
+        </div>
+      </article>
+      <article class="prog" id="rg_credit_risk">
+        <div class="fn">rg_credit_risk.py</div>
+        <h3>信用风险：评分卡 + DPD 分档 + 预期损失</h3>
+        <p>给 8 个客户按逾期天数、次数、国别打分，算 PD 与 EL = PD×LGD×EAD，并按评分给对策。</p>
+        <dl>
+          <dt>输入</dt><dd>8 个客户的历史付款数据</dd><dt>输出</dt><dd>评分、PD、EL、DPD 分档、对策</dd><dt>依赖</dt><dd>numpy</dd>
+          <dt>章节</dt><dd>模块八 风险、合规与治理</dd>
+        </dl>
+        <div class="src">
+          <a href="https://github.com/elysium4eva/elysium4eva.github.io/blob/main/code/rg_credit_risk.py" target="_blank" rel="noreferrer">源码 ↗</a>
+          · <a href="rg_credit_risk.py" download>下载</a>
+        </div>
+      </article>
+      <article class="prog" id="rg_bias_audit">
+        <div class="fn">rg_bias_audit.py</div>
+        <h3>算法偏见审计：按群体看通过率</h3>
+        <p>两个群体的通过率与差异影响比 DIR；再看合格者通过率与假阳性率差异。</p>
+        <dl>
+          <dt>输入</dt><dd>2000 条带群体标签的模型结果</dd><dt>输出</dt><dd>分组通过率、DIR、机会均等差异</dd><dt>依赖</dt><dd>numpy</dd>
+          <dt>章节</dt><dd>模块八 风险、合规与治理</dd>
+        </dl>
+        <div class="src">
+          <a href="https://github.com/elysium4eva/elysium4eva.github.io/blob/main/code/rg_bias_audit.py" target="_blank" rel="noreferrer">源码 ↗</a>
+          · <a href="rg_bias_audit.py" download>下载</a>
         </div>
       </article>
     </div>
